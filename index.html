@@ -122,6 +122,7 @@ nav{position:relative;justify-content:center}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
 .stat{padding:var(--s3);text-align:center}
 .stat b{display:block;font:900 clamp(1.75rem,3.5vw,2.75rem) var(--font-display);background:linear-gradient(135deg,var(--gold),var(--red-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-hi{border-color:var(--gold);box-shadow:0 0 28px color-mix(in srgb,var(--gold) 22%,transparent)}
 .stat span{font-size:.8125rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
 
 /* ============ 6. ABOUT ============ */
@@ -249,6 +250,25 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   .links.open{visibility:visible;opacity:1;transform:none}
 }
 
+
+/* ============ CERTIFICATES ============ */
+.cert-lead{font:600 .8125rem var(--font-display);letter-spacing:.2em;color:var(--muted);margin:calc(-1 * var(--s4)) 0 var(--s5);text-transform:uppercase}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.cert{padding:var(--s3);display:flex;flex-direction:column;gap:6px}
+.cert:hover{transform:translateY(-4px)}
+.cert-tag{font:600 .6875rem var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--red-hi)}
+.cert h3{font-size:1rem;margin-top:var(--s1)}
+.cert-issuer{color:var(--muted);font-size:.9375rem}
+.cert-year{font:500 .8125rem ui-monospace,Consolas,monospace;color:var(--glow)}
+.cert-sub{font:600 .6875rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:var(--s2)}
+.cert .chips{margin-bottom:var(--s2)}
+.cert-badges{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:auto;padding-top:var(--s2);border-top:1px solid var(--line)}
+.cert-badges span{font-size:.75rem;font-weight:600;color:var(--gold);padding:2px 10px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.cert-badges span:first-child{color:#3fb950;border-color:#3fb950}
+@media (min-width:1025px){.cert:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media (max-width:1024px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:768px){.cert-grid{grid-template-columns:1fr}}
+
 /* ============ 12. RESPONSIVE ============ */
 @media (max-width:1024px){
   .skill-grid{grid-template-columns:repeat(2,1fr)}
@@ -284,6 +304,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#journey">Experience</a></li>
+      <li><a href="#certificates">Certificates</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -317,9 +338,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 <!-- ===== STATS ===== -->
 <section style="padding:0 0 var(--s8)" aria-label="At a glance">
   <div class="wrap stats reveal">
+    <div class="panel stat stat-hi"><b data-count="7.48" data-decimals="2">7.48</b><span>CGPA · B.Tech CSE</span></div>
+    <div class="panel stat"><b data-count="7" data-suffix="">7</b><span>Certifications</span></div>
     <div class="panel stat"><b data-count="8" data-suffix="+">8+</b><span>Projects shipped</span></div>
-    <div class="panel stat"><b data-count="12" data-suffix="+">12+</b><span>Technologies used</span></div>
-    <div class="panel stat"><b data-count="3" data-suffix="">3</b><span>Hackathon rounds</span></div>
     <div class="panel stat"><b data-count="2027" data-suffix="">2027</b><span>Graduation year</span></div>
   </div>
 </section>
@@ -458,9 +479,76 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <ol class="timeline">
       <li><time>2026</time><h3>VanMitra &amp; Smart Traffic AI</h3><p>Built computer-vision traffic optimisation and forest-protection systems with PyTorch and FastAPI.</p></li>
       <li><time>2025</time><h3>DisasterSense, Clarity &amp; Sports Management</h3><p>Shipped a real-time alert platform, a developer layout profiler and a tournament scheduling engine.</p></li>
-      <li><time>2023 – 2027</time><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Acropolis Institute of Research &amp; Technology, Indore. Focus on ML, algorithms, databases and cloud.</p></li>
+      <li><time>2023 – 2027</time><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Acropolis Institute of Research &amp; Technology, Indore. Focus on ML, algorithms, databases and cloud. <strong class="gold-text">CGPA: 7.48</strong></p></li>
       <li><time>2022 – 2023</time><h3>Class XII, Science (PCM)</h3><p>Excellence Bal Vinay Mandir, Indore. 84.6% board score.</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- ===== CERTIFICATES & ACHIEVEMENTS ===== -->
+<section id="certificates">
+  <div class="wrap">
+    <p class="eyebrow reveal">Credentials</p>
+    <h2 class="reveal">Professional certifications &amp; <span class="gold-text">accreditations</span></h2>
+    <p class="cert-lead reveal">AWS · NPTEL · MathWorks · Coursera</p>
+    <div class="cert-grid">
+      <article class="panel cert reveal">
+        <span class="cert-tag">Cloud Computing</span>
+        <h3>AWS Certified Cloud Practitioner</h3>
+        <p class="cert-issuer">Amazon Web Services (AWS)</p>
+        <p class="cert-sub">Competencies validated</p>
+        <ul class="chips"><li>AWS Core Services</li><li>Cloud Architecture &amp; Security</li><li>EC2, S3 &amp; IAM</li><li>Cloud Economics</li></ul>
+        <div class="cert-badges"><span>✓ Credential verified</span><span>Official exam</span></div>
+      </article>
+      <article class="panel cert reveal">
+        <span class="cert-tag">Data Science</span>
+        <h3>NPTEL: Python for Data Science</h3>
+        <p class="cert-issuer">NPTEL / IIT Madras</p>
+        <p class="cert-sub">Competencies validated</p>
+        <ul class="chips"><li>Python Data Structures</li><li>NumPy &amp; Pandas</li><li>Data Visualization</li><li>Statistical Analysis</li></ul>
+        <div class="cert-badges"><span>✓ Credential verified</span><span>Official exam</span></div>
+      </article>
+      <article class="panel cert reveal">
+        <span class="cert-tag">Databases</span>
+        <h3>NPTEL: Database Management Systems (DBMS)</h3>
+        <p class="cert-issuer">NPTEL / IIT Kharagpur</p>
+        <p class="cert-sub">Competencies validated</p>
+        <ul class="chips"><li>Relational Algebra</li><li>SQL Queries &amp; Joins</li><li>Normalization</li><li>Concurrency &amp; Recovery</li></ul>
+        <div class="cert-badges"><span>✓ Credential verified</span><span>Official exam</span></div>
+      </article>
+      <article class="panel cert reveal">
+        <span class="cert-tag">Cloud Computing</span>
+        <h3>NPTEL: Cloud Computing</h3>
+        <p class="cert-issuer">NPTEL / IIT</p>
+        <p class="cert-sub">Competencies validated</p>
+        <ul class="chips"><li>Virtualization</li><li>Cloud Storage Architectures</li><li>Distributed Systems</li><li>Resource Management</li></ul>
+        <div class="cert-badges"><span>✓ Credential verified</span><span>Official exam</span></div>
+      </article>
+      <article class="panel cert reveal">
+        <span class="cert-tag">Machine Learning</span>
+        <h3>NPTEL: Deep Learning</h3>
+        <p class="cert-issuer">NPTEL / IIT</p>
+        <p class="cert-sub">Competencies validated</p>
+        <ul class="chips"><li>Neural Networks</li><li>Backpropagation</li><li>CNN Architectures</li><li>Optimization Techniques</li></ul>
+        <div class="cert-badges"><span>✓ Credential verified</span><span>Official exam</span></div>
+      </article>
+      <article class="panel cert reveal">
+        <span class="cert-tag">Data Science</span>
+        <h3>MATLAB Certification in Data Science</h3>
+        <p class="cert-issuer">MathWorks</p>
+        <p class="cert-sub">Competencies validated</p>
+        <ul class="chips"><li>Matrix Computations</li><li>Data Modeling &amp; Preprocessing</li><li>Statistical Visuals</li><li>Predictive Analytics</li></ul>
+        <div class="cert-badges"><span>✓ Credential verified</span><span>Official exam</span></div>
+      </article>
+      <article class="panel cert reveal">
+        <span class="cert-tag">Programming</span>
+        <h3>Python Programming</h3>
+        <p class="cert-issuer">Coursera</p><p class="cert-year">2024</p>
+        <p class="cert-sub">Competencies validated</p>
+        <ul class="chips"><li>Object-Oriented Programming</li><li>Data Structures</li><li>APIs &amp; Web Scraping</li><li>Python Scripting</li></ul>
+        <div class="cert-badges"><span>✓ Credential verified</span><span>Official exam</span></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -549,12 +637,12 @@ reduce ? roleEl.textContent = roles[0] : nextRole();
 const cObs = new IntersectionObserver((es, o) => es.forEach(en => {
   if (!en.isIntersecting) return;
   o.unobserve(en.target);
-  const el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
-  if (reduce || end > 1000){ el.textContent = end + suf; return; }
+  const el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || '', dec = +el.dataset.decimals || 0;
+  if (reduce || end > 1000){ el.textContent = end.toFixed(dec) + suf; return; }
   const t0 = performance.now();
   (function step(t){
     const p = Math.min((t - t0) / 1200, 1);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+    el.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(dec) + suf;
     if (p < 1) requestAnimationFrame(step);
   })(t0);
 }), { threshold: .6 });
@@ -567,7 +655,7 @@ addEventListener('scroll', () => {
   const h = document.documentElement;
   bar.style.transform = 'scaleX(' + (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) + ')';
 }, { passive: true });
-document.querySelectorAll('.proj-grid, .skill-grid, .stats').forEach(g =>
+document.querySelectorAll('.proj-grid, .skill-grid, .stats, .cert-grid').forEach(g =>
   [...g.children].forEach((c, i) => c.style.setProperty('--d', (i % 3) * 0.12 + 's')));
 
 /* ---------- Contact form: validate, then open mail client ---------- */
