@@ -136,7 +136,7 @@ nav{position:relative;justify-content:center}
 .principles span{font-size:.9375rem;color:var(--muted)}
 
 /* ============ 7. SKILLS ============ */
-.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 .skill-grid .panel{padding:var(--s3)}
 .skill-grid h3{font-size:.9375rem;margin-bottom:var(--s2);color:var(--gold);display:flex;gap:var(--s1);align-items:center}
 .skill-grid h3 small{color:var(--red-hi);font-size:.7rem}
@@ -269,6 +269,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 @media (max-width:1024px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:768px){.cert-grid{grid-template-columns:1fr}}
 
+
+/* ============ TECH TICKER ============ */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 70%,transparent);padding:var(--s2) 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:marquee 40s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font:700 .875rem var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:var(--s6);padding-right:var(--s6)}
+.ticker-track span::after{content:"◆";color:var(--red-hi);font-size:.6rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
 /* ============ 12. RESPONSIVE ============ */
 @media (max-width:1024px){
   .skill-grid{grid-template-columns:repeat(2,1fr)}
@@ -345,6 +355,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   </div>
 </section>
 
+<!-- ===== TECH TICKER ===== -->
+<div class="ticker" aria-label="Technologies I work with">
+  <div class="ticker-track" aria-hidden="true"><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span><span>React</span><span>Next.js</span><span>Django</span><span>FastAPI</span><span>Node.js</span><span>PyTorch</span><span>OpenCV</span><span>SQL</span><span>AWS</span><span>Docker</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span><span>React</span><span>Next.js</span><span>Django</span><span>FastAPI</span><span>Node.js</span><span>PyTorch</span><span>OpenCV</span><span>SQL</span><span>AWS</span><span>Docker</span></div>
+</div>
+
 <!-- ===== ABOUT ===== -->
 <section id="about" class="about">
   <div class="wrap about-grid reveal">
@@ -368,10 +383,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <p class="eyebrow">Skills</p>
     <h2>Technical <span class="gold-text">expertise</span></h2>
     <div class="skill-grid">
-      <div class="panel"><h3><small>▸ 01</small> Languages</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C / C++</li><li>SQL</li></ul></div>
-      <div class="panel"><h3><small>▸ 02</small> Web</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Node / Express</li><li>Django</li><li>FastAPI</li><li>Tailwind CSS</li></ul></div>
-      <div class="panel"><h3><small>▸ 03</small> AI &amp; Data</h3><ul class="chips"><li>PyTorch</li><li>OpenCV</li><li>YOLOv8</li><li>Scikit-learn</li><li>Hugging Face</li><li>Gemini API</li></ul></div>
-      <div class="panel"><h3><small>▸ 04</small> Cloud &amp; DevOps</h3><ul class="chips"><li>Git &amp; GitHub</li><li>Docker</li><li>AWS</li><li>Supabase</li><li>PostgreSQL</li><li>MongoDB</li></ul></div>
+      <div class="panel"><h3><small>▸ 01</small> Languages</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>C / C++</li><li>SQL</li><li>MATLAB</li></ul></div>
+      <div class="panel"><h3><small>▸ 02</small> Frontend</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Redux Toolkit</li><li>Responsive UI</li></ul></div>
+      <div class="panel"><h3><small>▸ 03</small> Backend</h3><ul class="chips"><li>Django</li><li>FastAPI</li><li>Node.js</li><li>Express</li><li>REST APIs</li><li>WebSockets</li></ul></div>
+      <div class="panel"><h3><small>▸ 04</small> AI &amp; Data</h3><ul class="chips"><li>PyTorch</li><li>OpenCV</li><li>YOLOv8</li><li>Scikit-learn</li><li>NumPy</li><li>Pandas</li><li>Gemini API</li></ul></div>
+      <div class="panel"><h3><small>▸ 05</small> Databases</h3><ul class="chips"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Supabase</li><li>ChromaDB</li></ul></div>
+      <div class="panel"><h3><small>▸ 06</small> Cloud &amp; Tools</h3><ul class="chips"><li>AWS</li><li>Docker</li><li>Git &amp; GitHub</li><li>Postman</li><li>VS Code</li></ul></div>
     </div>
   </div>
 </section>
