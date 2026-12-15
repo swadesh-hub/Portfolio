@@ -1,21 +1,587 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Swadesh Narwariya - Portfolio</title>
-    <meta name="description" content="Professional engineering portfolio of Swadesh Narwariya, Data Engineer & Full-Stack Developer specializing in Python for Data Science, AWS cloud computing, and real-time intelligent systems." />
-    <meta property="og:title" content="Swadesh Narwariya - Portfolio" />
-    <meta property="og:description" content="Professional engineering portfolio of Swadesh Narwariya, Data Engineer & Full-Stack Developer specializing in Python for Data Science, AWS cloud computing, and real-time intelligent systems." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23120406'/><rect x='4' y='4' width='92' height='92' rx='16' fill='none' stroke='%23f59e0b' stroke-width='3'/><circle cx='50' cy='50' r='20' fill='none' stroke='%2338bdf8' stroke-width='4'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='38' font-weight='900' fill='%23fbbf24'>SN</text></svg>" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#0c0406] text-amber-50 antialiased selection:bg-amber-400 selection:text-red-950">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swadesh Narwariya — AI Engineer &amp; Full-Stack Builder</title>
+<meta name="description" content="Swadesh Narwariya: B.Tech CSE student in Indore building computer-vision, ML and full-stack products. Smart traffic AI, forest protection, disaster alerts. Open to internships and remote roles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Swadesh Narwariya — AI Engineer &amp; Full-Stack Developer">
+<meta property="og:description" content="Computer vision, ML and web platforms: from traffic signals that think to forests that call for help.">
+<meta property="og:image" content="assets/photo.png">
+<meta name="theme-color" content="#0b0709">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ 1. TOKENS — "Mark III": armor red + gold + arc-reactor cyan glow ============ */
+:root{
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px; --s8:64px; --s12:96px;
+  --radius:4px; --max:1200px; --measure:68ch;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-display:'Orbitron','Arial Black',sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --cut:14px; /* angular corner cut used on every panel */
+}
+[data-theme="dark"]{
+  --bg:#0b0709; --bg2:#12090c; --surface:#170d11; --line:#3a1a20;
+  --text:#f4ece0; --muted:#b9a9a4;
+  --red:#e0242b; --red-hi:#ff4b3e; --gold:#f5c04a; --gold-lo:#c88a1a;
+  --glow:#7fe3ff; --on-red:#fff; --on-gold:#1a1004;
+  --grid:rgba(245,192,74,.05);
+}
+[data-theme="light"]{
+  --bg:#fbf5ea; --bg2:#f3e9d6; --surface:#ffffff; --line:#e4cfa6;
+  --text:#22120f; --muted:#5e4a43;
+  --red:#b3141b; --red-hi:#d12a2a; --gold:#8c5a00; --gold-lo:#a87310;
+  --glow:#0b7a99; --on-red:#fff; --on-gold:#fff;
+  --grid:rgba(140,90,0,.07);
+}
+.gold-text{background:linear-gradient(100deg,var(--gold),var(--red-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ 2. BASE ============ */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--font-body);-webkit-font-smoothing:antialiased;
+  transition:background .3s,color .3s;overflow-x:hidden}
+/* HUD grid + vignette behind everything */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--red) 22%,transparent),transparent 55%),
+    radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 50%),
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s3)}
+section{padding:var(--s12) 0}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.15;letter-spacing:.02em;text-transform:uppercase}
+h2{font-size:clamp(1.75rem,4vw,2.75rem);margin-bottom:var(--s6)}
+.eyebrow{font:600 .75rem var(--font-body);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:var(--s2);display:flex;align-items:center;gap:var(--s1)}
+.eyebrow::before{content:"";width:32px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold))}
+p{max-width:var(--measure)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--on-gold);padding:8px 16px;z-index:100}
+.skip:focus{left:8px}
+
+/* Angular HUD panel */
+.panel{background:linear-gradient(160deg,var(--surface),var(--bg2));border:1px solid var(--line);position:relative;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.panel::after{content:"";position:absolute;top:0;left:0;width:48px;height:2px;background:var(--gold)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:var(--s1);padding:14px 28px;font:700 .8125rem var(--font-display);letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.btn.primary{background:linear-gradient(135deg,var(--red-hi),var(--red));color:var(--on-red);border-color:var(--red-hi);box-shadow:0 0 24px color-mix(in srgb,var(--red) 55%,transparent)}
+.btn.primary:hover{box-shadow:0 0 36px color-mix(in srgb,var(--red-hi) 75%,transparent)}
+
+/* ============ 3. NAVBAR ============ */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--gold),var(--red),transparent);opacity:.7}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.links{display:flex;gap:var(--s3);list-style:none;padding:0}
+.links a{text-decoration:none;color:var(--muted);font:600 .75rem var(--font-display);letter-spacing:.14em;text-transform:uppercase;padding:8px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover{color:var(--text)}
+.links a.active{color:var(--gold);border-color:var(--red-hi)}
+.nav-right{display:flex;gap:var(--s1)}
+.icon-btn{width:40px;height:40px;border:1px solid var(--line);background:transparent;color:var(--gold);cursor:pointer;font-size:1.05rem}
+.icon-btn:hover{border-color:var(--gold)}
+.menu-btn{display:none}
+
+/* centre the links; theme/menu buttons stay pinned right */
+nav{position:relative;justify-content:center}
+.nav-right{position:absolute;right:var(--s3);top:50%;transform:translateY(-50%)}
+@media (max-width:768px){nav{justify-content:flex-end}}
+
+/* ============ 4. HERO ============ */
+.hero{padding:var(--s12) 0 var(--s8);position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--s8);align-items:center}
+@keyframes blink{50%{opacity:0}}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.75rem);font-weight:900;margin-bottom:var(--s3)}
+.role{font:600 clamp(1rem,2vw,1.375rem) var(--font-display);color:var(--gold);letter-spacing:.06em;margin-bottom:var(--s3);min-height:1.6em;text-transform:none}
+.pitch{font-size:1.1875rem;color:var(--muted);margin-bottom:var(--s2)}
+.meta{font-size:.9375rem;color:var(--muted);margin-bottom:var(--s4);display:flex;align-items:center;gap:var(--s1)}
+.meta::before{content:"";width:8px;height:8px;border-radius:50%;background:#3fb950;box-shadow:0 0 10px #3fb950;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.cta{display:flex;gap:var(--s2);flex-wrap:wrap}
+
+/* Photo framed in a HUD  */
+.hud{position:relative;justify-self:center;width:min(380px,100%)}
+.hud .photo{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--gold);
+  clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));filter:saturate(1.05) contrast(1.03)}
+.hud::before,.hud::after{content:"";position:absolute;width:48px;height:48px;border:2px solid var(--red-hi);pointer-events:none}
+.hud::before{top:-12px;left:-12px;border-right:0;border-bottom:0}
+.hud::after{bottom:-12px;right:-12px;border-left:0;border-top:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{position:absolute;left:var(--s2);top:var(--s2);font:600 .6875rem ui-monospace,Consolas,monospace;color:var(--glow);background:rgba(0,0,0,.55);padding:4px 8px;letter-spacing:.1em}
+
+/* ============ 5. STATS STRIP ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.stat{padding:var(--s3);text-align:center}
+.stat b{display:block;font:900 clamp(1.75rem,3.5vw,2.75rem) var(--font-display);background:linear-gradient(135deg,var(--gold),var(--red-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.8125rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+
+/* ============ 6. ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s8);align-items:start}
+.about p{font-size:1.0625rem;margin-bottom:var(--s2)}
+.about p strong{color:var(--gold);font-weight:600}
+.principles{list-style:none;padding:var(--s3);display:grid;gap:var(--s3)}
+.principles li{display:grid;grid-template-columns:40px 1fr;gap:var(--s2);align-items:start}
+.principles em{font:900 1.25rem var(--font-display);font-style:normal;color:var(--red-hi)}
+.principles b{display:block;font:700 .8125rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.principles span{font-size:.9375rem;color:var(--muted)}
+
+/* ============ 7. SKILLS ============ */
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.skill-grid .panel{padding:var(--s3)}
+.skill-grid h3{font-size:.9375rem;margin-bottom:var(--s2);color:var(--gold);display:flex;gap:var(--s1);align-items:center}
+.skill-grid h3 small{color:var(--red-hi);font-size:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);list-style:none;padding:0}
+.chips li{font-size:.8125rem;padding:4px 12px;border:1px solid var(--line);color:var(--text);background:rgba(245,192,74,.05);transition:border-color .2s,color .2s}
+.chips li:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ============ 8. PROJECTS ============ */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.proj{display:flex;flex-direction:column;transition:transform .3s var(--ease),filter .3s}
+.proj:hover{transform:translateY(-6px);filter:drop-shadow(0 8px 24px color-mix(in srgb,var(--red) 55%,transparent))}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 11px,rgba(245,192,74,.07) 11px 12px),
+    radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--red) 55%,transparent),transparent 65%),
+    var(--bg2);border-bottom:1px solid var(--line)}
+.thumb strong{font:900 2.5rem var(--font-display);background:linear-gradient(135deg,var(--gold),var(--red-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.thumb small{position:absolute;top:var(--s1);left:var(--s2);font:600 .6875rem ui-monospace,Consolas,monospace;color:var(--glow);letter-spacing:.1em}
+.proj-body{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.proj h3{font-size:1.125rem;color:var(--text)}
+.psr{list-style:none;padding:0;font-size:.9375rem;color:var(--muted);display:grid;gap:6px}
+.psr b{font:700 .6875rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.proj .chips{margin-top:auto}
+.proj-links{display:flex;gap:var(--s3)}
+.proj-links a{font:700 .75rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--red-hi);text-decoration:none}
+.proj-links a:hover{color:var(--gold)}
+
+/* ============ 9. TIMELINE ============ */
+.timeline{list-style:none;padding:0 0 0 var(--s4);border-left:2px solid var(--line);display:grid;gap:var(--s5);position:relative}
+.timeline::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:40%;background:linear-gradient(var(--red-hi),var(--gold),transparent)}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:calc(-1 * var(--s4) - 8px);top:6px;width:14px;height:14px;transform:rotate(45deg);background:var(--red-hi);border:2px solid var(--gold);box-shadow:0 0 12px var(--red)}
+.timeline time{font:600 .75rem ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--glow)}
+.timeline h3{font-size:1.0625rem;margin:6px 0}
+.timeline p{color:var(--muted)}
+
+/* ============ 10. CONTACT / FOOTER ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:var(--s8)}
+.contact-list{list-style:none;padding:0;display:grid;gap:var(--s2);margin-top:var(--s3)}
+.contact-list a{color:var(--gold);text-decoration:none;font-weight:500}
+.contact-list a:hover{color:var(--red-hi)}
+.contact-grid form{padding:var(--s4);display:grid;gap:var(--s2)}
+label{font:600 .75rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:grid;gap:var(--s1)}
+input,textarea{font:400 1rem var(--font-body);letter-spacing:0;text-transform:none;padding:12px 16px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+input:focus,textarea:focus{outline:2px solid var(--glow);outline-offset:1px;border-color:var(--glow)}
+textarea{min-height:140px;resize:vertical}
+#formNote{font-size:.9375rem;color:var(--glow);min-height:1.5em}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--muted);font-size:.875rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s2)}
+footer ul{display:flex;gap:var(--s3);list-style:none;padding:0}
+footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+
+/* ============ 11. SCROLL REVEAL ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+
+/* ============ 11b. MOTION POLISH ============ */
+/* scroll progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--red-hi),var(--gold));box-shadow:0 0 12px var(--red)}
+/* hero entrance: staggered rise on load */
+.hero-grid > div:first-child > *{opacity:0;animation:rise .8s var(--ease) forwards}
+.hero-grid > div:first-child > :nth-child(1){animation-delay:.1s}
+.hero-grid > div:first-child > :nth-child(2){animation-delay:.2s}
+.hero-grid > div:first-child > :nth-child(3){animation-delay:.32s}
+.hero-grid > div:first-child > :nth-child(4){animation-delay:.44s}
+.hero-grid > div:first-child > :nth-child(5){animation-delay:.56s}
+.hero-grid > div:first-child > :nth-child(6){animation-delay:.68s}
+.hud{opacity:0;animation:rise 1s .35s var(--ease) forwards,float 7s 1.4s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* animated gradient text */
+.gold-text{background-size:200% auto;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:200% center}}
+/* button shine sweep */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+  transform:translateX(-120%);transition:transform .6s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.98)}
+/* panels: lift + gold edge sweep on hover */
+.panel{transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.panel::after{transition:width .5s var(--ease)}
+.panel:hover::after{width:100%}
+.panel:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.stat:hover,.skill-grid .panel:hover{transform:translateY(-4px)}
+.chips li{transition:transform .2s var(--ease),border-color .2s,color .2s,background .2s}
+.chips li:hover{transform:translateY(-2px);background:rgba(245,192,74,.14)}
+/* project thumbnail zoom */
+.thumb strong{transition:transform .5s var(--ease)}
+.proj:hover .thumb strong{transform:scale(1.18)}
+.proj-links a{position:relative}
+.proj-links a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.proj-links a:hover::after{transform:scaleX(1)}
+/* nav link underline grows */
+.links a{position:relative;border-bottom:0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red-hi);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.links a:hover::after,.links a.active::after{transform:scaleX(1)}
+/* section heading underline draws in when revealed */
+.eyebrow::before{transition:width .8s var(--ease);width:0}
+.in .eyebrow::before,.eyebrow.in::before{width:32px}
+/* timeline: glowing marker pulse + line grows */
+.timeline li::before{animation:ping 3s ease-in-out infinite}
+@keyframes ping{50%{box-shadow:0 0 22px var(--red-hi)}}
+/* staggered reveal (delay set by JS) */
+.reveal{transition-delay:var(--d,0s)}
+/* mobile menu slide */
+@media (max-width:768px){
+  .links{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .links.open{visibility:visible;opacity:1;transform:none}
+}
+
+/* ============ 12. RESPONSIVE ============ */
+@media (max-width:1024px){
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  section{padding:var(--s8) 0}
+  .hero-grid,.contact-grid,.about-grid{grid-template-columns:1fr}
+  .hud{order:-1;width:min(280px,80%);justify-self:start;margin-bottom:var(--s2)}
+    .menu-btn{display:inline-block}
+  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:var(--s1) var(--s3)}
+  .links a{display:block;padding:var(--s2) 0}
+  .proj-grid,.skill-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal,.hero-grid > div:first-child > *,.hud{opacity:1!important;transform:none!important}
+  #progress{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap" aria-label="Primary">
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark / light mode">☾</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Swadesh <span class="gold-text">Narwariya</span></h1>
+      <p class="role" aria-live="off">&gt; <span id="role">AI Engineer</span></p>
+      <p class="pitch">Traffic signals that think. Forests that call for help. Cities that warn before disaster hits. I turn machine learning into products people actually use.</p>
+      <p class="meta">Indore, India · Open to internships &amp; remote roles</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects →</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+
+    <div class="hud">
+      <img class="photo" src="assets/photo.png" alt="Portrait of Swadesh Narwariya" width="380" height="475" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section style="padding:0 0 var(--s8)" aria-label="At a glance">
+  <div class="wrap stats reveal">
+    <div class="panel stat"><b data-count="8" data-suffix="+">8+</b><span>Projects shipped</span></div>
+    <div class="panel stat"><b data-count="12" data-suffix="+">12+</b><span>Technologies used</span></div>
+    <div class="panel stat"><b data-count="3" data-suffix="">3</b><span>Hackathon rounds</span></div>
+    <div class="panel stat"><b data-count="2027" data-suffix="">2027</b><span>Graduation year</span></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about">
+  <div class="wrap about-grid reveal">
+    <div>
+      <p class="eyebrow">About me</p>
+      <h2>Turning machine learning into <span class="gold-text">products people use.</span></h2>
+      <p>I'm a final-year Computer Science &amp; Engineering student at <strong>Acropolis Institute of Research &amp; Technology, Indore</strong>, specialising in applied AI and full-stack development. I design, train and deploy systems end to end, from the model to the API to the interface.</p>
+      <p>My work includes <strong>computer-vision traffic optimisation</strong>, <strong>real-time disaster alerting</strong> and <strong>LLM-powered community platforms</strong>. I focus on problems with clear users, such as forest rangers, commuters and local communities, and I judge each project by the difference it makes for them.</p>
+    </div>
+    <ul class="panel principles">
+      <li><em>01</em><div><b>Delivery-focused</b><span>Working, deployed software over perfect plans.</span></div></li>
+      <li><em>02</em><div><b>Data-driven</b><span>Every model is validated with clear, measurable metrics.</span></div></li>
+      <li><em>03</em><div><b>User-centred</b><span>Interfaces simple enough to use without instructions.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="wrap reveal">
+    <p class="eyebrow">Skills</p>
+    <h2>Technical <span class="gold-text">expertise</span></h2>
+    <div class="skill-grid">
+      <div class="panel"><h3><small>▸ 01</small> Languages</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C / C++</li><li>SQL</li></ul></div>
+      <div class="panel"><h3><small>▸ 02</small> Web</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Node / Express</li><li>Django</li><li>FastAPI</li><li>Tailwind CSS</li></ul></div>
+      <div class="panel"><h3><small>▸ 03</small> AI &amp; Data</h3><ul class="chips"><li>PyTorch</li><li>OpenCV</li><li>YOLOv8</li><li>Scikit-learn</li><li>Hugging Face</li><li>Gemini API</li></ul></div>
+      <div class="panel"><h3><small>▸ 04</small> Cloud &amp; DevOps</h3><ul class="chips"><li>Git &amp; GitHub</li><li>Docker</li><li>AWS</li><li>Supabase</li><li>PostgreSQL</li><li>MongoDB</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow reveal">Selected work</p>
+    <h2 class="reveal">Featured <span class="gold-text">projects</span></h2>
+    <div class="proj-grid">
+
+      <article class="panel proj reveal">
+        <div class="thumb" role="img" aria-label="Smart Traffic project image placeholder"><small>PROJECT 01</small><strong>TM</strong></div>
+        <div class="proj-body">
+          <h3>Smart Traffic Management</h3>
+          <ul class="psr">
+            <li><b>Problem</b>Fixed-timer signals cause gridlock.</li>
+            <li><b>Solution</b>YOLOv8 counts vehicles live and retimes the lights.</li>
+            <li><b>Result</b>[EDIT: e.g. 25% shorter simulated waits]</li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>YOLOv8</li><li>OpenCV</li><li>FastAPI</li></ul>
+          <div class="proj-links"><a href="https://github.com/swadesh-hub/Smart-Traffic-Management-System">Live ↗</a><a href="https://github.com/swadesh-hub/Smart-Traffic-Management-System">Case study ↗</a></div>
+        </div>
+      </article>
+
+      <article class="panel proj reveal">
+        <div class="thumb" role="img" aria-label="VanMitra project image placeholder"><small>PROJECT 02</small><strong>VM</strong></div>
+        <div class="proj-body">
+          <h3>VanMitra</h3>
+          <ul class="psr">
+            <li><b>Problem</b>Rangers learn of fires and intrusions too late.</li>
+            <li><b>Solution</b>AI remote sensing with one-tap ranger dispatch.</li>
+            <li><b>Result</b>[EDIT: e.g. detection accuracy / award]</li>
+          </ul>
+          <ul class="chips"><li>PyTorch</li><li>FastAPI</li><li>React Native</li><li>PostgreSQL</li></ul>
+          <div class="proj-links"><a href="https://github.com/swadesh-hub">Live ↗</a><a href="https://github.com/swadesh-hub">Case study ↗</a></div>
+        </div>
+      </article>
+
+      <article class="panel proj reveal">
+        <div class="thumb" role="img" aria-label="DisasterSense project image placeholder"><small>PROJECT 03</small><strong>DS</strong></div>
+        <div class="proj-body">
+          <h3>DisasterSense</h3>
+          <ul class="psr">
+            <li><b>Problem</b>Hazard warnings arrive scattered and slow.</li>
+            <li><b>Solution</b>Live seismic data, instant alerts, evacuation routes on one map.</li>
+            <li><b>Result</b>[EDIT: e.g. alert latency under 2s]</li>
+          </ul>
+          <ul class="chips"><li>Django</li><li>WebSockets</li><li>Leaflet</li></ul>
+          <div class="proj-links"><a href="https://github.com/swadesh-hub/Disaster_Sense">Live ↗</a><a href="https://github.com/swadesh-hub/Disaster_Sense">Case study ↗</a></div>
+        </div>
+      </article>
+
+      <article class="panel proj reveal">
+        <div class="thumb" role="img" aria-label="ApnaCircle-AI project image placeholder"><small>PROJECT 04</small><strong>AC</strong></div>
+        <div class="proj-body">
+          <h3>ApnaCircle-AI</h3>
+          <ul class="psr">
+            <li><b>Problem</b>Local news and events drown in group chats.</li>
+            <li><b>Solution</b>Gemini summaries and sentiment-aware neighbourhood boards.</li>
+            <li><b>Result</b>[EDIT: pilot users / feedback]</li>
+          </ul>
+          <ul class="chips"><li>Next.js</li><li>Gemini</li><li>ChromaDB</li></ul>
+          <div class="proj-links"><a href="https://github.com/swadesh-hub">Live ↗</a><a href="https://github.com/swadesh-hub">Case study ↗</a></div>
+        </div>
+      </article>
+
+      <article class="panel proj reveal">
+        <div class="thumb" role="img" aria-label="Clarity project image placeholder"><small>PROJECT 05</small><strong>CL</strong></div>
+        <div class="proj-body">
+          <h3>Clarity</h3>
+          <ul class="psr">
+            <li><b>Problem</b>Layout and accessibility bugs hide in plain sight.</li>
+            <li><b>Solution</b>Browser extension with alignment overlays and DOM-weight audits.</li>
+            <li><b>Result</b>[EDIT: installs / stars]</li>
+          </ul>
+          <ul class="chips"><li>React</li><li>TypeScript</li><li>Chrome API</li></ul>
+          <div class="proj-links"><a href="https://github.com/swadesh-hub/Clarity">Live ↗</a><a href="https://github.com/swadesh-hub/Clarity">Case study ↗</a></div>
+        </div>
+      </article>
+
+      <article class="panel proj reveal">
+        <div class="thumb" role="img" aria-label="FinSight project image placeholder"><small>PROJECT 06</small><strong>FS</strong></div>
+        <div class="proj-body">
+          <h3>FinSight</h3>
+          <ul class="psr">
+            <li><b>Problem</b>Retail investors have no clear commodity signals.</li>
+            <li><b>Solution</b>LSTM / XGBoost gold and silver forecasts in a clean dashboard.</li>
+            <li><b>Result</b>[EDIT: e.g. MAPE on held-out data]</li>
+          </ul>
+          <ul class="chips"><li>React</li><li>Node</li><li>LSTM</li><li>Plotly</li></ul>
+          <div class="proj-links"><a href="https://github.com/swadesh-hub/Finsight">Live ↗</a><a href="https://github.com/swadesh-hub/Finsight">Case study ↗</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section id="journey">
+  <div class="wrap reveal">
+    <p class="eyebrow">Experience &amp; education</p>
+    <h2>Education &amp; <span class="gold-text">milestones</span></h2>
+    <ol class="timeline">
+      <li><time>2026</time><h3>VanMitra &amp; Smart Traffic AI</h3><p>Built computer-vision traffic optimisation and forest-protection systems with PyTorch and FastAPI.</p></li>
+      <li><time>2025</time><h3>DisasterSense, Clarity &amp; Sports Management</h3><p>Shipped a real-time alert platform, a developer layout profiler and a tournament scheduling engine.</p></li>
+      <li><time>2023 – 2027</time><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Acropolis Institute of Research &amp; Technology, Indore. Focus on ML, algorithms, databases and cloud.</p></li>
+      <li><time>2022 – 2023</time><h3>Class XII, Science (PCM)</h3><p>Excellence Bal Vinay Mandir, Indore. 84.6% board score.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap contact-grid reveal">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let's work <span class="gold-text">together.</span></h2>
+      <p>Whether it's an internship, a freelance project or a new idea, I'd like to hear about it. I usually reply within a day.</p>
+      <ul class="contact-list">
+        <!-- [EDIT] replace with your public email -->
+        <li>Email: <a href="mailto:swadeshnarwariya66@gmail.com">swadeshnarwariya66@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/swadesh-hub" rel="noopener">github.com/swadesh-hub</a></li>
+      </ul>
+    </div>
+    <!-- Opens the visitor's mail client; swap for Formspree/Netlify Forms to send directly -->
+    <form class="panel" id="contactForm" novalidate>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn primary" type="submit">Send message</button>
+      <p id="formNote" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Swadesh Narwariya</span>
+    <ul>
+      <li><a href="https://github.com/swadesh-hub" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:swadeshnarwariya66@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Theme toggle ---------- */
+const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+function setTheme(t){
+  root.dataset.theme = t; localStorage.setItem('theme', t);
+  themeBtn.textContent = t === 'dark' ? '☾' : '☀';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b0709' : '#fbf5ea';
+}
+setTheme(localStorage.getItem('theme') || 'dark');
+themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---------- Mobile menu ---------- */
+const menuBtn = document.getElementById('menuBtn'), links = document.getElementById('links');
+menuBtn.onclick = () => { const o = links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); };
+links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+/* ---------- Active-section highlight ---------- */
+const navLinks = [...document.querySelectorAll('.links a')];
+const secObs = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => secObs.observe(s));
+
+/* ---------- Fade-in on scroll ---------- */
+const revObs = new IntersectionObserver((es, o) => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('in'); o.unobserve(en.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ---------- Rotating role typewriter ---------- */
+function type(el, text, speed, done){
+  if (reduce){ el.textContent = text; done && done(); return; }
+  let i = 0; el.textContent = '';
+  (function tick(){ el.textContent = text.slice(0, ++i); i < text.length ? setTimeout(tick, speed) : done && done(); })();
+}
+
+const roles = ['AI Engineer', 'Computer Vision Builder', 'Full-Stack Developer', 'Problem Solver'];
+const roleEl = document.getElementById('role');
+let r = 0;
+function nextRole(){
+  type(roleEl, roles[r], 55, () => setTimeout(() => { r = (r + 1) % roles.length; nextRole(); }, 2000));
+}
+reduce ? roleEl.textContent = roles[0] : nextRole();
+
+/* ---------- Animated stat counters ---------- */
+const cObs = new IntersectionObserver((es, o) => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  o.unobserve(en.target);
+  const el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+  if (reduce || end > 1000){ el.textContent = end + suf; return; }
+  const t0 = performance.now();
+  (function step(t){
+    const p = Math.min((t - t0) / 1200, 1);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}), { threshold: .6 });
+document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+
+
+/* ---------- Scroll progress + staggered reveals ---------- */
+const bar = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.transform = 'scaleX(' + (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) + ')';
+}, { passive: true });
+document.querySelectorAll('.proj-grid, .skill-grid, .stats').forEach(g =>
+  [...g.children].forEach((c, i) => c.style.setProperty('--d', (i % 3) * 0.12 + 's')));
+
+/* ---------- Contact form: validate, then open mail client ---------- */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById('formNote');
+  if (!f.checkValidity()) { note.textContent = 'Please complete every field with a valid email address.'; f.reportValidity(); return; }
+  const d = new FormData(f);
+  location.href = 'mailto:swadeshnarwariya66@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + d.get('name')) +
+    '&body=' + encodeURIComponent(d.get('message') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
+  note.textContent = 'Opening your email app…';
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
 </html>
